@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.kasiom.gatecall.preview",
+      "sha256_cert_fingerprints": ["9E:DB:88:7C:36:A1:74:EF:97:8F:37:5F:79:03:36:53:FA:B2:25:E7:D1:A3:87:60:5C:14:A7:1C:02:6D:E6:9B"]
+    }
+  }
+]
