@@ -5,7 +5,7 @@ Static companion page for profile sharing in GateCall. The Android application s
 - [QR profile sharing](https://kasiom.github.io/gatecall/)
 - [Existing support page](https://kasiom.github.io/support/)
 
-QR import is currently available in the separately supplied local **GateCall Preview 20** APK. The public Play version does not yet support this feature. This repository contains no APK downloads, user profiles or private signing keys.
+QR import is currently available in the separately supplied local **GateCall Preview** APK. The public Play version does not yet support this feature. This repository contains no APK downloads, user profiles or private signing keys.
 
 Profile data is encoded in the URL fragment, processed locally in the browser and never fetched from a profile backend. Base64 encoding is not encryption. The page has no cookies, analytics, persistent storage or external scripts. GitHub Pages can log normal website visits under its own privacy terms.
 
