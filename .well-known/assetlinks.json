@@ -1,10 +1,26 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "io.github.kasiom.gatecall.preview",
-      "sha256_cert_fingerprints": ["9E:DB:88:7C:36:A1:74:EF:97:8F:37:5F:79:03:36:53:FA:B2:25:E7:D1:A3:87:60:5C:14:A7:1C:02:6D:E6:9B"]
+      "sha256_cert_fingerprints": [
+        "9E:DB:88:7C:36:A1:74:EF:97:8F:37:5F:79:03:36:53:FA:B2:25:E7:D1:A3:87:60:5C:14:A7:1C:02:6D:E6:9B"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.kasiom.gatecall",
+      "sha256_cert_fingerprints": [
+        "52:E4:80:F1:3D:97:AA:37:D3:99:F7:1B:89:DC:5B:85:A3:46:46:4A:D0:BB:DC:BC:EF:2F:34:DB:B6:91:AF:A8"
+      ]
     }
   }
 ]
