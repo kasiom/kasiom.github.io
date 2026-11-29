@@ -16,8 +16,8 @@ function parseProfilePayload(fragment) {
       || (p.widgetColor !== undefined && typeof p.widgetColor !== 'string')
       || (p.widgetIcon !== undefined && typeof p.widgetIcon !== 'string')
       || p.durationSeconds < 1 || p.durationSeconds > 120) throw Error('profile');
-  const color = ['green','blue','graphite','purple'].includes(p.widgetColor) ? p.widgetColor : 'green';
-  const icon = ['gate','garage','barrier'].includes(p.widgetIcon) ? p.widgetIcon : 'gate';
+  const color = ['green','blue','graphite','purple','burgundy','copper'].includes(p.widgetColor) ? p.widgetColor : 'green';
+  const icon = ['gate','garage','barrier','door','parking','home','work','key'].includes(p.widgetIcon) ? p.widgetIcon : 'gate';
   return {name,number:p.phoneNumber,duration:p.durationSeconds,color,icon};
 }
 function decodeProfile(fragment) {
