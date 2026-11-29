@@ -14,16 +14,17 @@
   <div class="brand">GateCall</div>
   <span class="badge" id="preview-label">Testovací funkce</span>
   <h1 id="title">Přidat profil do GateCall</h1>
-  <p id="intro">Sdílení profilů přes QR je dostupné v interním testu GateCall 3.0. Přihlaste se účtem zařazeným mezi testery, nainstalujte nebo aktualizujte aplikaci přes Google Play a znovu načtěte stejný QR kód. Veřejná verze tuto funkci zatím neobsahuje.</p>
+  <p id="intro">Máš už GateCall? Otevři profil níže. Jinak aplikaci nainstaluj tlačítkem Google Play na této stránce a potom v Play klepni na Otevřít. Nová testovací verze nabídne tento profil k potvrzení bez dalšího skenování. Potřebuješ účet zařazený mezi testery; veřejná verze tuto funkci zatím nemá.</p>
   <section id="profile" hidden aria-label="Náhled profilu">
     <strong id="name"></strong>
     <dl><dt id="number-label">Telefonní číslo</dt><dd id="number"></dd><dt id="duration-label">Doba hovoru</dt><dd id="duration"></dd></dl>
-    <p id="review">Před uložením v aplikaci zkontrolujte údaje a vyberte svou SIM.</p>
-    <a class="button" id="open" href="https://play.google.com/store/apps/details?id=io.github.kasiom.gatecall">Otevřít GateCall</a>
+    <p id="review">Před uložením v aplikaci zkontroluj údaje a vyber svou SIM.</p>
+    <a class="button" id="open" href="https://play.google.com/store/apps/details?id=io.github.kasiom.gatecall">Otevřít profil v GateCall</a>
   </section>
-  <a class="button secondary" id="install" href="https://play.google.com/apps/internaltest/4699985784154628107" rel="noreferrer">Testovací GateCall na Google Play</a>
-  <p id="invalid" role="status" hidden>Odkaz neobsahuje platný profil GateCall. Požádejte o nový QR kód.</p>
-  <p class="small" id="privacy">Nastavení se čte pouze v tomto prohlížeči. Tato stránka jej neodesílá ani neukládá. Hostitel GitHub Pages může zaznamenávat běžné údaje o návštěvě.</p>
+  <a class="button secondary" id="install" href="https://play.google.com/store/apps/details?id=io.github.kasiom.gatecall" rel="noreferrer">Nainstalovat z Google Play</a>
+  <p class="small"><a id="test-access" href="https://play.google.com/apps/internaltest/4699985784154628107" target="_blank" rel="noopener noreferrer">Zapojit se do interního testu</a></p>
+  <p id="invalid" role="status" hidden>Odkaz neobsahuje platný profil GateCall. Požádej o nový QR kód.</p>
+  <p class="small" id="privacy">Profil z QR se neposílá GitHubu. Pokud zvolíš instalaci, předá se název profilu, telefonní číslo, délka hovoru a vzhled Google Play pro navázání v aplikaci. Stránka nepoužívá analytiku ani úložiště prohlížeče. GitHub Pages může zaznamenávat běžné údaje o návštěvě.</p>
   <footer><a href="https://kasiom.github.io/support/" id="support" rel="noreferrer">Podpora</a></footer>
 </main>
 <script src="page.js"></script>

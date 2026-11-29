@@ -3,12 +3,12 @@
 Static companion page for profile sharing in GateCall. The Android application source remains in its separate private repository.
 
 - [QR profile sharing](https://kasiom.github.io/gatecall/)
-- [Existing support page](https://kasiom.github.io/support/)
+- [Support and privacy](https://kasiom.github.io/support/)
 
-QR import is available in the **GateCall 3.0 internal Google Play test** for invited testers. The public stable version does not yet support this feature. After installation or update, scan the same QR again to review its profile. This repository contains no APK downloads, user profiles or private signing keys.
+QR import and installation continuation are available in **GateCall 3.0.1-preview2** in the internal Google Play test for invited testers. The public stable version does not yet support QR import. An installed compatible app opens the individual profile directly. For a new installation, choose the install button on the QR page, install through Google Play, then tap Open; GateCall offers the profile for review. If Play cannot pass the profile, return to the original QR page and open it there. An ordinary update or APK sideload does not test a fresh Play installation.
 
-Profile data is encoded in the URL fragment, processed locally in the browser and never fetched from a profile backend. Base64 encoding is not encryption. The page has no cookies, analytics, persistent storage or external scripts. GitHub Pages can log normal website visits under its own privacy terms.
+QR data remains in the existing URL fragment, so previously printed per-profile QR codes stay usable. The page reads and validates the fragment locally; there is no profile backend. Only when the user chooses installation does the browser pass name, number, duration, color and symbol to Google Play in a compact, size-limited install referrer. Base64 is not encryption. No local profile ID, SIM, widget assignment or permission is transferred. The page has no cookies, analytics, browser storage or external scripts. GitHub Pages and Google Play operate under their own terms.
 
-The root `.well-known/assetlinks.json` associates the existing local preview package and the Play application package. The Play fingerprint was read from its generated Digital Asset Links JSON in Google Play Console, not from the upload key. The landing-page open action targets the Play application and the installation action uses its existing internal-test invitation. Existing `/support/` is a separate project site and is not modified here.
+The root `.well-known/assetlinks.json` associates the existing local preview package and the Play package using their verified signing fingerprints. Those associations are unchanged. The install action goes directly to the Play listing with the profile handoff; test enrollment opens separately to retain the QR page. Existing support is a separate project site; its privacy page describes the new handoff.
 
-No scan automatically saves settings, starts a call or grants gate access. The user reviews settings, chooses a local SIM and saves in GateCall. Caller authorization remains with the GSM controller.
+No scan automatically saves settings, starts a call or grants gate access. The recipient reviews the profile, chooses a local SIM and saves in GateCall. Caller authorization remains with the GSM controller.
