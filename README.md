@@ -1,14 +1,21 @@
-# GateCall QR landing page
+# GateCall QR landing page — 3.0.1
 
-Static companion page for profile sharing in GateCall. The Android application source remains in its separate private repository.
+Public QR page for GateCall 3.0.1, published separately on December 8, 2026 for full internal testing. The Android app remains available only to its existing internal testers; the public production app and store listing are unchanged. The Android source is private.
 
-- [QR profile sharing](https://kasiom.github.io/gatecall/)
-- [Support and privacy](https://kasiom.github.io/support/)
+The compact CS / EN / DE page has one primary action: Add to GateCall. With a compatible installed app, the Android intent opens the individual profile for review. Otherwise, its browser fallback goes to Google Play with the same profile in an install referrer. After installing, the recipient taps Open in Play and confirms the profile in GateCall. This does not install, save or call automatically. A collapsed help section offers the explicit Play fallback and recovery steps. Updates, APK sideloads, other stores and browser/Play flows which discard the referrer cannot guarantee continuation; the original QR remains the fallback.
 
-QR import and installation continuation are available in **GateCall 3.0.1-preview2** in the internal Google Play test for invited testers. The public stable version does not yet support QR import. An installed compatible app opens the individual profile directly. For a new installation, choose the install button on the QR page, install through Google Play, then tap Open; GateCall offers the profile for review. If Play cannot pass the profile, return to the original QR page and open it there. An ordinary update or APK sideload does not test a fresh Play installation.
+Existing `/gatecall/#v1...` links and payload encoding are unchanged. Strict local validation precedes rendering and launch. The fragment is removed from browser history after decoding and retained only in page memory; switching languages preserves that in-memory profile. Reloading the cleaned URL deliberately shows the generic page. Invalid input never retains a previous profile link.
 
-QR data remains in the existing URL fragment, so previously printed per-profile QR codes stay usable. The page reads and validates the fragment locally; there is no profile backend. Only when the user chooses installation does the browser pass name, number, duration, color and symbol to Google Play in a compact, size-limited install referrer. Base64 is not encryption. No local profile ID, SIM, widget assignment or permission is transferred. The page has no cookies, analytics, browser storage or external scripts. GitHub Pages and Google Play operate under their own terms.
+The profile contains name, phone number, duration, color and symbol. No SIM, local profile ID, permissions or widget assignment is transferred. Base64 is not encryption. A user-triggered Play install passes those reviewed fields to Google Play in a bounded referrer. GitHub Pages and Google Play operate under their own terms. There is no profile backend, analytics, cookies, browser storage, external script or automatic app launch.
 
-The root `.well-known/assetlinks.json` associates the existing local preview package and the Play package using their verified signing fingerprints. Those associations are unchanged. The install action goes directly to the Play listing with the profile handoff; test enrollment opens separately to retain the QR page. Existing support is a separate project site; its privacy page describes the new handoff.
+`profile-codec.js` contains the codec and intent/referrer contract; `page-ui.js` contains translations and DOM behavior. Both are loaded locally under a restrictive CSP. Profile symbols are static conversions of app vector resources. Support and the privacy policy use existing site paths. The root `.well-known/assetlinks.json` retains the existing preview and Play signing associations.
 
-No scan automatically saves settings, starts a call or grants gate access. The recipient reviews the profile, chooses a local SIM and saves in GateCall. Caller authorization remains with the GSM controller.
+Tests from the project root:
+
+```text
+node web/test-page.cjs
+node web/test-install-handoff.cjs
+node web/test-page-ui.cjs
+```
+
+The compact page uses new codec/CSS asset names; the old public page.js/page.css are retained during migration so previously cached HTML remains functional. The shared theme, signing associations, root redirect and separate support/payment project are unchanged. For acceptance, check real fresh-install Play handoff, installed-app launch and fallback with an enrolled tester account. Local browser tests cover layout, locale switching, hostile/invalid payloads and URL construction; they do not prove a real Play installation.

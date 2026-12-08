@@ -1,31 +1,55 @@
 <!doctype html>
 <html lang="cs">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>GateCall — přidat profil</title>
-<link rel="stylesheet" href="/gatecall-theme.css">
-<link rel="stylesheet" href="page.css">
-<main>
-  <div class="brand">GateCall</div>
-  <span class="badge" id="preview-label">Testovací funkce</span>
-  <h1 id="title">Přidat profil do GateCall</h1>
-  <p id="intro">Máš už GateCall? Otevři profil níže. Jinak aplikaci nainstaluj tlačítkem Google Play na této stránce a potom v Play klepni na Otevřít. Nová testovací verze nabídne tento profil k potvrzení bez dalšího skenování. Potřebuješ účet zařazený mezi testery; veřejná verze tuto funkci zatím nemá.</p>
-  <section id="profile" hidden aria-label="Náhled profilu">
-    <strong id="name"></strong>
-    <dl><dt id="number-label">Telefonní číslo</dt><dd id="number"></dd><dt id="duration-label">Doba hovoru</dt><dd id="duration"></dd></dl>
-    <p id="review">Před uložením v aplikaci zkontroluj údaje a vyber svou SIM.</p>
-    <a class="button" id="open" href="https://play.google.com/store/apps/details?id=io.github.kasiom.gatecall">Otevřít profil v GateCall</a>
-  </section>
-  <a class="button secondary" id="install" href="https://play.google.com/store/apps/details?id=io.github.kasiom.gatecall" rel="noreferrer">Nainstalovat z Google Play</a>
-  <p class="small"><a id="test-access" href="https://play.google.com/apps/internaltest/4699985784154628107" target="_blank" rel="noopener noreferrer">Zapojit se do interního testu</a></p>
-  <p id="invalid" role="status" hidden>Odkaz neobsahuje platný profil GateCall. Požádej o nový QR kód.</p>
-  <p class="small" id="privacy">Profil z QR se neposílá GitHubu. Pokud zvolíš instalaci, předá se název profilu, telefonní číslo, délka hovoru a vzhled Google Play pro navázání v aplikaci. Stránka nepoužívá analytiku ani úložiště prohlížeče. GitHub Pages může zaznamenávat běžné údaje o návštěvě.</p>
-  <footer><a href="https://kasiom.github.io/support/" id="support" rel="noreferrer">Podpora</a></footer>
-</main>
-<script src="page.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>GateCall — přidat profil</title>
+  <link rel="icon" href="assets/gatecall-icon.png">
+  <link rel="stylesheet" href="/gatecall-theme.css">
+  <link rel="stylesheet" href="profile-page.css?v=20261208">
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="/gatecall/" aria-label="GateCall"><img src="assets/gatecall-icon.png" width="32" height="32" alt="">GateCall</a>
+      <select id="language" aria-label="Jazyk"><option value="cs">CS</option><option value="en">EN</option><option value="de">DE</option></select>
+    </header>
+    <h1 id="title">Ovládání na jedno klepnutí</h1>
+    <p id="intro">GSM brány, vrata a závory. V telefonu, na hodinkách Wear OS i v autě.</p>
+    <section id="profile" hidden aria-label="Náhled profilu">
+      <img id="symbol" src="assets/profile-gate.svg" width="64" height="64" alt="">
+      <div class="profile-details">
+        <h2 id="name"></h2>
+        <p id="number"></p>
+        <p class="duration"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="duration"></span></p>
+      </div>
+    </section>
+    <p id="review" class="small" hidden>Profil uložíš až po potvrzení a výběru SIM v aplikaci.</p>
+    <p id="invalid" role="alert" hidden>Odkaz neobsahuje platný profil. Požádej o nový QR kód.</p>
+    <a class="button" id="open" href="https://play.google.com/store/apps/details?id=io.github.kasiom.gatecall" rel="noreferrer">Získat na Google Play</a>
+    <p id="route" class="small route">Nainstaluj GateCall, vytvoř profil a nastav svou SIM.</p>
+    <details class="help">
+      <summary id="help-title">Nedaří se pokračovat?</summary>
+      <p class="small" id="help-text">Otevři stránku v běžném prohlížeči. Import vyžaduje GateCall 3.0.1 nebo novější; v Google Play použij účet interního testera.</p>
+      <a id="install" href="https://play.google.com/store/apps/details?id=io.github.kasiom.gatecall" rel="noreferrer">Přejít na Google Play</a>
+      <p id="after-install" class="small">Po instalaci klepni v Google Play na Otevřít. Aplikace nabídne profil ke kontrole bez dalšího skenování.</p>
+    </details>
+    <footer>
+      <details class="privacy">
+        <summary id="privacy-title">Soukromí</summary>
+        <p class="small" id="privacy">Profil v QR odkazu není šifrovaný. Údaje z profilu se neposílají GitHubu. Při instalaci přes tento odkaz je předáme Google Play, aby aplikace nabídla správný profil. Stránka nemá analytiku ani úložiště prohlížeče; GitHub Pages může zaznamenávat běžné údaje o návštěvě.</p>
+        <a id="privacy-policy" href="/gatecall-privacy.html" rel="noreferrer">Zásady soukromí</a>
+      </details>
+      <a href="/support/" id="support" rel="noreferrer">Podpora</a>
+    </footer>
+    <noscript>Pro načtení profilu z QR odkazu potřebuješ povolený JavaScript.</noscript>
+  </main>
+  <script src="profile-codec.js?v=20261208"></script>
+  <script src="page-ui.js?v=20261208"></script>
+</body>
 </html>
