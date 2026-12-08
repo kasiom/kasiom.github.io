@@ -1,6 +1,6 @@
 # GateCall QR landing page — 3.0.1
 
-Public QR page for GateCall 3.0.1, published separately on December 8, 2026 for full internal testing. The Android app remains available only to its existing internal testers; the public production app and store listing are unchanged. The Android source is private.
+Public QR page for the GateCall 3.0.1 release. The Android source remains private; this repository contains only the static website.
 
 The compact CS / EN / DE page has one primary action: Add to GateCall. With a compatible installed app, the Android intent opens the individual profile for review. Otherwise, its browser fallback goes to Google Play with the same profile in an install referrer. After installing, the recipient taps Open in Play and confirms the profile in GateCall. This does not install, save or call automatically. A collapsed help section offers the explicit Play fallback and recovery steps. Updates, APK sideloads, other stores and browser/Play flows which discard the referrer cannot guarantee continuation; the original QR remains the fallback.
 
@@ -18,4 +18,4 @@ node web/test-install-handoff.cjs
 node web/test-page-ui.cjs
 ```
 
-The compact page uses new codec/CSS asset names; the old public page.js/page.css are retained during migration so previously cached HTML remains functional. The shared theme, signing associations, root redirect and separate support/payment project are unchanged. For acceptance, check real fresh-install Play handoff, installed-app launch and fallback with an enrolled tester account. Local browser tests cover layout, locale switching, hostile/invalid payloads and URL construction; they do not prove a real Play installation.
+The compact page uses new codec/CSS asset names; the old public page.js/page.css are retained during migration so previously cached HTML remains functional. The shared theme, signing associations, root redirect and separate support/payment project are unchanged. For acceptance, check real fresh-install Play handoff, installed-app launch and browser fallback. Local browser tests cover layout, locale switching, hostile/invalid payloads and URL construction; they do not prove a real Play installation.
